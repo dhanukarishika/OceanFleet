@@ -1,54 +1,24 @@
 
-package com.oceanfleet.util;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import com.oceanfleet.model.Vessel;
-
-/**
- * Utility class responsible for managing vessel records.
- *
- * UC2 implements the storage of vessel objects using
- * the Java Collections Framework.
- */
-public class VesselUtil {
-
-    // Stores vessel objects in insertion order.
-    private List<Vessel> vesselList;
-
     /**
-     * Initializes an empty list to store vessel records.
-     */
-    public VesselUtil() {
-        this.vesselList = new ArrayList<>();
-    }
-
-    /**
-     * Returns a copy of the stored vessel records.
+     * Searches for a vessel using its unique vessel ID.
      *
-     * @return list containing the vessel records
-     */
-    public List<Vessel> getVesselList() {
-        return new ArrayList<>(vesselList);
-    }
-
-    /**
-     * Replaces the existing vessel list with a copy
-     * of the provided list.
+     * The search is case-sensitive and uses a linear search
+     * to check each vessel stored in the list.
      *
-     * @param vesselList list of vessel records
+     * @param vesselId the ID of the vessel to be searched
+     * @return the matching Vessel object, or null if not found
      */
-    public void setVesselList(List<Vessel> vesselList) {
-        this.vesselList = new ArrayList<>(vesselList);
-    }
+    public Vessel getVesselById(String vesselId) {
 
-    /**
-     * Adds a vessel object to the vessel list.
-     *
-     * @param vessel vessel object to be stored
-     */
-    public void addVesselPerformance(Vessel vessel) {
-        vesselList.add(vessel);
+        // Traverse the list to examine each stored vessel.
+        for (Vessel vessel : vesselList) {
+
+            // Compare vessel IDs using case-sensitive matching.
+            if (vessel.getVesselId().equals(vesselId)) {
+                return vessel;
+            }
+        }
+
+        // Return null when no vessel matches the given ID.
+        return null;
     }
-}
