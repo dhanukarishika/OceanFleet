@@ -1,4 +1,3 @@
-
 package com.oceanfleet.util;
 
 import com.oceanfleet.model.Vessel;
@@ -6,65 +5,66 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Manages vessel performance records using a List.
- * Provides operations for storing and retrieving vessels.
+ * UC2-UC4: Handles vessel storage, ID-based searching, and speed comparison.
+ * Keeping these operations here separates business logic from console input.
  */
 public class VesselUtil {
 
-    // Stores the vessel objects.
-    private List<Vessel> vesselList;
+    // A List can grow as vessels are added and preserves their insertion order.
+    private List<Vessel> vesselList = new ArrayList<>();
 
-    /**
-     * Creates an empty vessel collection.
-     */
-    public VesselUtil() {
-        vesselList = new ArrayList<>();
-    }
-
-    /**
-     * Returns a copy of the stored vessel list.
-     *
-     * @return a list containing the vessel records
-     */
+    /** Returns the list currently used to store vessel records. */
     public List<Vessel> getVesselList() {
-        return new ArrayList<>(vesselList);
+        return vesselList;
     }
 
-    /**
-     * Replaces the existing vessel collection.
-     *
-     * @param vesselList the list of vessel records
-     */
+    /** Replaces the current list with the supplied list of vessels. */
     public void setVesselList(List<Vessel> vesselList) {
-        this.vesselList = new ArrayList<>(vesselList);
+        this.vesselList = vesselList;
     }
 
-    /**
-     * Adds a vessel to the collection.
-     *
-     * @param vessel the vessel to be stored
-     */
+    /** UC2: Adds a new vessel object to the list. */
     public void addVesselPerformance(Vessel vessel) {
         vesselList.add(vessel);
     }
 
     /**
-     * Retrieves a vessel using its case-sensitive ID.
-     *
-     * @param vesselId ID of the requested vessel
-     * @return the matching vessel, or null if not found
+     * UC3: Searches for the first vessel with the requested ID.
+     * String.equals performs the case-sensitive comparison required by the task.
+     * Returns null when no matching ID exists.
      */
     public Vessel getVesselById(String vesselId) {
-
         for (Vessel vessel : vesselList) {
-
-            // Search using exact case-sensitive matching.
             if (vessel.getVesselId().equals(vesselId)) {
                 return vessel;
             }
         }
-
-        // No vessel exists with the supplied ID.
         return null;
+    }
+
+    /**
+     * UC4: Returns every vessel whose average speed is the maximum.
+     * A single traversal is enough; the result is empty for an empty list.
+     */
+    public List<Vessel> getHighPerformanceVessels() {
+        List<Vessel> fastest = new ArrayList<>();
+
+        // Start below every possible finite speed so the first vessel wins.
+        double highestSpeed = Double.NEGATIVE_INFINITY;
+
+        for (Vessel vessel : vesselList) {
+            double speed = vessel.getAverageSpeed();
+
+            if (speed > highestSpeed) {
+                // A new maximum replaces the previously collected vessels.
+                highestSpeed = speed;
+                fastest.clear();
+                fastest.add(vessel);
+            } else if (Double.compare(speed, highestSpeed) == 0) {
+                // Tied maximum: retain both (or all) of the fastest vessels.
+                fastest.add(vessel);
+            }
+        }
+        return fastest;
     }
 }
